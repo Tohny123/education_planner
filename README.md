@@ -19,28 +19,28 @@ A simple, security-minded classroom app in the spirit of Google Classroom. Teach
 - **Messages:** teacher-to-student threads; the student gets an email notification only, never the message text.
 - **Nicknames:** unique, changeable display names; deleting an account anonymizes the person.
 
-The full behavior is in [`education_planner.md`](./education_planner.md).
+The full behavior is in [`education_planner.md`](./docs/education_planner.md).
 
 ## Status
 
-Pre-development: the design docs are written and the code does not exist yet. Progress is tracked in the milestone table in [`roadmap.md`](./roadmap.md).
+Pre-development: the design docs are written and the code does not exist yet. Progress is tracked in the milestone table in [`roadmap.md`](./docs/roadmap.md).
 
 ## Documentation
 
 | Doc | What it covers |
 |---|---|
-| [`education_planner.md`](./education_planner.md) | Product behavior and business rules |
-| [`structure.md`](./structure.md) | Technology stack and versions, repo layout, API routes |
-| [`auth.md`](./auth.md) | Sign-in, sessions, account deletion, auth provider settings |
-| [`database.md`](./database.md) | Schema, row-level security, migrations, data lifecycle |
-| [`security_plan.md`](./security_plan.md) | Security rules and required tests (backend, frontend, deployment) |
-| [`deployment.md`](./deployment.md) | Hosting, CI/CD, secrets, rotation, runbooks |
+| [`education_planner.md`](./docs/education_planner.md) | Product behavior and business rules |
+| [`structure.md`](./docs/structure.md) | Technology stack and versions, repo layout, API routes |
+| [`auth.md`](./docs/auth.md) | Sign-in, sessions, account deletion, auth provider settings |
+| [`database.md`](./docs/database.md) | Schema, row-level security, migrations, data lifecycle |
+| [`security_plan.md`](./docs/security_plan.md) | Security rules and required tests (backend, frontend, deployment) |
+| [`deployment.md`](./docs/deployment.md) | Hosting, CI/CD, secrets, rotation, runbooks |
 | [`STYLE.md`](./STYLE.md) | Code style, UI conventions, and copy rules |
-| [`roadmap.md`](./roadmap.md) | Milestones and their status |
+| [`roadmap.md`](./docs/roadmap.md) | Milestones and their status |
 | [`AGENTS.md`](./AGENTS.md) | Entry point for AI coding agents |
-| [`agent_workflow.md`](./agent_workflow.md) | How agents are used on this project |
+| [`agent_workflow.md`](./docs/agent_workflow.md) | How agents are used on this project |
 
-Each fact lives in exactly one doc and the others link to it. The technology stack is listed only in [`structure.md`](./structure.md) → Stack.
+Each fact lives in exactly one doc and the others link to it. The technology stack is listed only in [`structure.md`](./docs/structure.md) → Stack.
 
 ## Getting started
 
@@ -48,7 +48,7 @@ There is nothing to run yet. Once Milestone 0 and 1 are complete, this section w
 
 ## Contributing
 
-Contributions are welcome once the project is under way. Before opening an issue or pull request, read [`AGENTS.md`](./AGENTS.md) and [`STYLE.md`](./STYLE.md). Pull requests go to the `dev` branch and must pass the required CI checks. Features outside [`education_planner.md`](./education_planner.md) are out of scope for the MVP.
+Contributions are welcome once the project is under way. Before opening an issue or pull request, read [`AGENTS.md`](./AGENTS.md) and [`STYLE.md`](./STYLE.md). Pull requests go to the `dev` branch and must pass the required CI checks. Features outside [`education_planner.md`](./docs/education_planner.md) are out of scope for the MVP.
 
 ## Reporting security issues
 
