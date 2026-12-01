@@ -46,7 +46,7 @@ jobs:
         working-directory: ${{ matrix.package }}
 
       - name: Lint
-        run: npm run lint
+        run: npm run lint -- --ignore-pattern dist
         working-directory: ${{ matrix.package }}
 
       - name: Typecheck
