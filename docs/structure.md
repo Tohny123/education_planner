@@ -20,7 +20,7 @@ Contents: [Stack](#stack) · [Repo layout](#repo-layout) · [API surface](#api-s
 | Database | Supabase Postgres | Data API disabled, RLS on every table | [`database.md`](./database.md) |
 | ORM | Drizzle + `drizzle-kit` over `node-postgres` | App role has no DDL | [`database.md`](./database.md) |
 | Auth | Supabase Auth via `@supabase/supabase-js`, backend only, behind an adapter | Typed email codes; our own session cookie | [`auth.md`](./auth.md) |
-| Notification email | Email provider **HTTPS API** | Render's free tier blocks outbound SMTP, so no SMTP client | [`security_plan.md`](./security_plan.md) |
+| Notification email | **Resend.com HTTPS API** | Render's free tier blocks outbound SMTP, so notification sends use no SMTP client | [`security_plan.md`](./security_plan.md) |
 | Logging | Pino | Redaction on | [`security_plan.md`](./security_plan.md) |
 | Testing | Vitest, Supertest, React Testing Library | Replaces Jest | [`STYLE.md`](./STYLE.md) |
 | Formatting / lint | Prettier, ESLint (flat config) | | [`STYLE.md`](./STYLE.md) |
@@ -137,7 +137,7 @@ backend/
 Notes:
 - **Routes** stay thin: parse → validate (Zod) → authorize → call service → respond.
 - **Services** own business rules (enrollment checks, IDOR-safe queries, anonymization).
-- `emailService` calls the provider's HTTPS API and gets recipient addresses from the auth adapter (`getEmail`).
+- `emailService` calls the **Resend.com HTTPS API** and gets recipient addresses from the auth adapter (`getEmail`).
 - **SPA hosting** (in `app.ts`, after the `/api` routers): `express.static` for the built frontend (`index: false`, dotfiles ignored; `/assets/*` immutable with a one-year `max-age`; `index.html` `no-cache`), then a fallback route `app.get('/{*splat}', …)` that serves `index.html` only for `GET`/`HEAD` requests that accept HTML. Missing files under `/assets` return a real `404`; unknown `/api/*` returns a JSON `404`.
 - Schema modules map 1:1 to the tables in [`database.md`](./database.md).
 

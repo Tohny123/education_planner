@@ -24,8 +24,8 @@ Ground rules for every milestone:
 
 ## 0. Accounts, repo, and skeleton
 **Goal:** everything that has lead time or is tedious to retrofit exists before real code.
-- Domain registered at Cloudflare; Cloudflare, Render, Supabase (two projects, one per environment), GitHub, and email-provider accounts created with MFA.
-- Email provider domain verified (SPF, DKIM, DMARC). DNS propagation and provider approval can take days, so start here.
+- Domain registered at Cloudflare; Cloudflare, Render, Supabase (two projects, one per environment), GitHub, and Resend.com accounts created with MFA.
+- Resend.com sending domain verified (SPF, DKIM, DMARC). DNS propagation and provider approval can take days, so start here.
 - Repo created with MIT license, `.gitignore`, `.env.example`, branch protection, CODEOWNERS, Dependabot, the docs, and empty `frontend/` and `backend/` packages with lint, typecheck, and test scripts.
 - `ci.yml` running (lint, typecheck, tests, `gitleaks`, CodeQL, `zizmor`, version-drift check).
 
@@ -44,7 +44,7 @@ Ground rules for every milestone:
 ## 2. Auth, final schema, and basic app
 **Goal:** the two account types work and a teacher can make a class that a student joins.
 - **Database finalized:** all tables, constraints, and indexes from [`database.md`](./database.md) migrated (including `nickname_reservations`, `users.timezone`, and explicit RLS policies for `app_runtime` without `BYPASSRLS`), even for features not built yet, so later milestones only add code.
-- **Auth complete** ([`auth.md`](./auth.md)): request code, verify, onboarding (role, timezone, optional nickname), sessions, logout, Settings updates (rename with 21-day old-nickname reservation and original-owner reclaim; timezone dropdown), delete account (with confirmation popup); adapter plus fake provider; Supabase Auth settings configured on both projects (OTP expiry, both templates showing the code, custom SMTP).
+- **Auth complete** ([`auth.md`](./auth.md)): request code, verify, onboarding (role, timezone, optional nickname), sessions, logout, Settings updates (rename with 21-day old-nickname reservation and original-owner reclaim; timezone dropdown), delete account (with confirmation popup); adapter plus fake provider; Supabase Auth settings configured on both projects (OTP expiry, both templates showing the code, Resend.com custom SMTP).
 - **Cross-cutting backend:** CSRF layers, origin lock (missing/forged/duplicate headers), rate limiter, error handler, logging redaction, access-policy registration, explicit response DTOs, SQL ownership checks alongside RLS.
 - **Basic features:** teacher creates a class and an invite (code and link sharing one invite record); student joins (concurrency-safe); rosters; teacher removes a student.
 - **Rudimentary frontend:** unstyled but semantic pages for login, onboarding, teacher and student class lists, join, and settings.
@@ -55,7 +55,7 @@ Ground rules for every milestone:
 
 ## 3. Full features (functional UI)
 **Goal:** every feature in the planner works, with plain but usable screens. Separating function from polish keeps feature work from waiting on Figma.
-- Announcements; assignments (drafts, publish, due dates stored as Unix timestamps in seconds and displayed in each viewing user's saved timezone, grading styles including positive `max_points` down to `1`, settings lock, draft-only deletion); grades (all three statuses, validation, teacher read-only view of historical grades for removed students with edits blocked while unenrolled, student visibility hidden when removed and restored on rejoin); messages (threads visible after enrollment ends, new sends and resends blocked unless currently enrolled, notification email through the provider API, status, atomic resend, stale-pending handling).
+- Announcements; assignments (drafts, publish, due dates stored as Unix timestamps in seconds and displayed in each viewing user's saved timezone, grading styles including positive `max_points` down to `1`, settings lock, draft-only deletion); grades (all three statuses, validation, teacher read-only view of historical grades for removed students with edits blocked while unenrolled, student visibility hidden when removed and restored on rejoin); messages (threads visible after enrollment ends, new sends and resends blocked unless currently enrolled, notification email through the Resend.com HTTPS API, status, atomic resend, stale-pending handling).
 - Text-input rules everywhere: shared link-blocking validator with its fixture tests on both backend and frontend; nickname rules (including system-generated `Deleted-User-{id}` exemption and 21-day rename reservation with original-owner reclaim).
 - All the "states every screen must handle" from [`STYLE.md`](./STYLE.md), including the cold-start loading state and deletion confirmation popup.
 - Required tests for each feature as it lands (grading rules, historical-grade access, timezone display across timezones/DST, resend race, post-enrollment messaging restrictions, concurrent thread creation, link fixtures, IDOR on flat routes).

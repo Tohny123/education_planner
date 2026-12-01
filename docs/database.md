@@ -8,7 +8,7 @@ Contents: [Principles](#principles) · [Schema](#schema) · [RLS and roles](#rls
 
 ## Principles
 - **Postgres only.** Supabase hosts the database. The public Data API (PostgREST) is **disabled**, and nothing in the browser talks to the database. Only the Express backend connects, over a direct Postgres connection with TLS verification.
-- **Minimal identity data.** Our tables hold a nickname, a role, and a saved timezone. **There is no email column.** The email lives only in Supabase Auth (`auth.users`) and is fetched through the auth adapter when a notification needs it (see [`auth.md`](./auth.md)).
+- **Minimal identity data.** Our tables hold a nickname, a role, and a saved timezone. **There is no email column.** The email lives only in Supabase Auth (`auth.users`) and is fetched through the auth adapter when a notification needs to be sent through **Resend.com** (see [`auth.md`](./auth.md)).
 - **IDs, never nicknames.** Every key and foreign key is a random UUID (`gen_random_uuid()`). Nicknames are display data and may change at any time.
 - **Constraints do the safety work.** Uniqueness, length limits, and checks are enforced by the database as well as by Zod, so a bug in one layer cannot corrupt data.
 - **RLS on every table**, with explicit policies for `app_runtime` (no `BYPASSRLS`) and no policies for `anon` or `authenticated` (see below).

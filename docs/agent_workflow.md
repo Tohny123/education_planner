@@ -49,7 +49,7 @@ Principle: **the docs are the contract and CI is the referee.** Agents follow th
 Agents can draft checklists and config text for these, but a human performs them:
 - Creating accounts, enabling MFA, buying the domain.
 - DNS, Cloudflare rules, Access policies, and the origin-lock rule.
-- Supabase dashboard settings (Auth, roles, SMTP, Data API off) and project creation.
+- Supabase dashboard settings (Auth, roles, Resend.com custom SMTP, Data API off) and project creation.
 - Render secret files, custom domains, and dashboard settings.
 - GitHub Environments, secrets, reviewers, and branch protection.
 - Approving production migrations and releases.

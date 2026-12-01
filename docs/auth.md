@@ -76,10 +76,10 @@ export type AuthProvider = {
 ## Supabase Auth settings
 Tracked as a checklist per environment (staging and production are separate projects):
 
-- [ ] **Email provider** on; **email OTP** enabled; sign-ups allowed (needed for auto-creation).
+- [ ] **Resend.com email delivery** enabled through custom SMTP; **email OTP** enabled; sign-ups allowed (needed for auto-creation).
 - [ ] **OTP length** 6–8 digits; **OTP expiry** set to 10–15 minutes (the default is 1 hour).
 - [ ] **Email templates:** both **Magic Link** and **Confirm signup** show `{{ .Token }}` (the code) and contain no link. New users may be sent the Confirm-signup template, existing users the Magic-Link one, so both must be correct. Plain wording: the code, "ignore this if you did not ask for it".
-- [ ] **Custom SMTP** configured (Supabase's built-in sender is heavily limited); sender `no-reply@` on our domain with SPF, DKIM, DMARC.
+- [ ] **Resend.com custom SMTP** configured in Supabase (Supabase's built-in sender is heavily limited); sender `no-reply@` on our domain with SPF, DKIM, DMARC. Use separate staging and production Supabase/Resend credentials.
 - [ ] **Rate limits** reviewed (email send rate, OTP per hour); note they are shared per IP and Render's IP is shared.
 - [ ] **CAPTCHA / bot protection** left off for the MVP (deferred as a stretch goal); our app-side Postgres-backed rate limiter remains the primary current control alongside the Cloudflare rate-limit rule on `/api/auth/*`.
 - [ ] **Session settings** irrelevant (we discard Supabase sessions), but disable multiple-session features and keep JWT expiry short.

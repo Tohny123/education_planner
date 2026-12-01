@@ -14,7 +14,7 @@ Contents: [Overview](#overview) · [Environments](#environments) · [Render](#re
 Browser → Cloudflare (DNS, WAF, cache, Access on staging; overwrites origin-lock header)
         → Render free web service (Express: /api + built SPA)
         → Supabase Postgres (direct connection, TLS) and Supabase Auth (via adapter)
-        → Email provider HTTPS API (message notifications)
+        → Resend.com HTTPS API (message notifications)
 GitHub Actions: CI passes → migrate job runs (production waits for approval) → deploy hook runs only if migrate succeeds
                 daily maintenance workflow (database and provider-user cleanup only; no Render keep-alive pings)
 ```
@@ -31,7 +31,7 @@ One Render service per environment serves both the API and the static frontend f
 | Supabase project | own project, fake data only | own project, pseudonymous test data only |
 | Cloudflare Access | **on** (one-time PIN, named testers; CI service token on `/api/health` only) | off (public demo URL) |
 | GitHub Environment | `staging` | `production` (required reviewer) |
-| Email | sandbox / recipient allowlist | real sender |
+| Email (Resend.com) | sandbox / recipient allowlist | real sender |
 
 Never share a Supabase project, secret, service, or key between environments. Two custom hostnames fit Render's Hobby workspace limit of two free custom domains.
 
@@ -137,7 +137,7 @@ Every secret has a rotation interval so rotation is routine, not an emergency sk
 |---|---|---|---|---|
 | App database URL (`app_runtime` password) | Render secret file (per service) | Running service | 90 days | Reaches all app data |
 | Supabase secret key | Render secret file; also `maintenance` Environment (provider cleanup only) | Auth adapter only | 90 days | Admin access to every auth user |
-| Email provider API key (sending-only) | Render secret file | `emailService` | 90 days | Can send mail as our domain |
+| Resend API key (sending-only) | Render secret file | `emailService` | 90 days | Can send mail as our domain |
 | Migration DB URL (`app_migrator` password) | GitHub Environment secret | `migrate` job | 90 days | Has DDL rights |
 | Cleanup DB URL (`app_cleanup` password) | `maintenance` Environment secret | Maintenance job | 90 days | Delete rights on several tables |
 | Origin-lock secret | Render secret file + Cloudflare Transform Rule | `originLock.ts` | 180 days | Only protects against bypassing Cloudflare; changing it touches two systems |
@@ -152,7 +152,7 @@ Rotation is manual: automating it would mean giving CI a credential powerful eno
 
 - **Database role passwords** (`app_runtime`, `app_migrator`, `app_cleanup`): in the Supabase SQL editor run `ALTER ROLE <role> PASSWORD '<new>'`, then immediately update the matching secret (Render secret file and "Save and deploy", or the GitHub Environment secret). The runtime role has a brief window of failed requests between the two steps, which is acceptable for a demo. Verify with `/api/health` plus one database-backed request (for `app_migrator` and `app_cleanup`, run the `migrate` or maintenance workflow manually).
 - **Supabase secret key:** create a new secret key in the Supabase dashboard, update the Render secret file and the `maintenance` Environment secret, deploy, run the maintenance workflow manually to prove the admin calls work, then delete the old key. (Verify on staging that the dashboard allows two keys at once; if not, expect a short window of failed admin calls.)
-- **Email provider API key:** create a new key (scoped to sending only) at the provider, update the Render secret file and deploy, send a test notification on staging, then revoke the old key.
+- **Resend API key:** create a new sending-only API key in Resend.com, update the Render secret file and deploy, send a test notification on staging, then revoke the old key.
 - **Origin-lock secret (two places, no downtime):** `originLock.ts` accepts the current secret and an optional second one (`origin-lock-secret-next`). (1) Add the new value as `origin-lock-secret-next` and deploy; (2) change the Cloudflare Transform Rule to send the new value; (3) confirm `/api/health` still works through Cloudflare; (4) move the new value into `origin-lock-secret`, delete `origin-lock-secret-next`, and deploy.
 - **Access service token:** create a new service token in Cloudflare Zero Trust, add it to the service-auth policy, update the `staging` Environment secrets, run the smoke test, then delete the old token.
 - **Rate-limit HMAC key:** replace the Render secret file and deploy. Existing counters stop matching, so limits reset, which is harmless.
@@ -163,7 +163,7 @@ Rotation is manual: automating it would mean giving CI a credential powerful eno
 
 ## Runbooks
 
-**Leaked secret:** (1) revoke or regenerate it at the source (Supabase, email provider, Cloudflare, Render, GitHub); (2) replace the secret everywhere in the inventory above and redeploy, using the rotation procedure for that secret; (3) remove it from any place it was exposed (git history rewrite is not enough; assume it was copied); (4) review logs and provider dashboards for use between exposure and revocation; (5) record what happened and the fix.
+**Leaked secret:** (1) revoke or regenerate it at the source (Supabase, Resend.com, Cloudflare, Render, GitHub); (2) replace the secret everywhere in the inventory above and redeploy, using the rotation procedure for that secret; (3) remove it from any place it was exposed (git history rewrite is not enough; assume it was copied); (4) review logs and provider dashboards for use between exposure and revocation; (5) record what happened and the fix.
 
 **Bad deploy:** roll back in the Render dashboard (the last two deploys). If a migration was involved, ship a corrective forward migration; do not hand-edit the production database. Take a `pg_dump` first when in doubt.
 
@@ -171,7 +171,7 @@ Rotation is manual: automating it would mean giving CI a credential powerful eno
 
 **Staging smoke test fails with 403/redirect:** the Access service token or policy is wrong; check the `staging` Environment secrets.
 
-**First-time setup order:** Cloudflare account and domain → Supabase projects (database + roles per [`database.md`](./database.md), Auth settings per [`auth.md`](./auth.md)) → email provider domain (SPF/DKIM/DMARC) → Render services from `render.yaml` and secret files → Cloudflare DNS, origin-lock rule, Access → GitHub Environments and secrets → first deploy to staging → checklist below → production.
+**First-time setup order:** Cloudflare account and domain → Supabase projects (database + roles per [`database.md`](./database.md), Auth settings per [`auth.md`](./auth.md)) → Resend.com account and sending domain (SPF/DKIM/DMARC) → Render services from `render.yaml` and secret files → Cloudflare DNS, origin-lock rule, Access → GitHub Environments and secrets → first deploy to staging → checklist below → production.
 
 ## Staging verification checklist
 

@@ -132,7 +132,7 @@ Prettier owns formatting; do not hand-format. Settings (`prettier-plugin-tailwin
 - Wrong, expired, or reused sign-in codes get one generic error; invalid, expired, or non-existent join codes get one generic error. Neither reveals which case occurred. "Name taken" appears only in onboarding and rename.
 - The first request after the free server has been idle can take about a minute: show a friendly loading state ("Waking things up…") rather than an error.
 - A rate-limited response (`429`) shows a neutral "try again later" message.
-- **Message status wording:** `pending` reads as sending; `sent` means the notification email was accepted by the provider, so never say "delivered" or "read"; `failed` shows the failure with a Resend action. Teachers never see a student's email address.
+- **Message status wording:** `pending` reads as sending; `sent` means the notification email was accepted by **Resend.com**, so never say "delivered" or "read"; `failed` shows the failure with a Resend action. Teachers never see a student's email address.
 - The notification email is plain text with a fixed subject and states that replies are not read.
 - Messages never expose internal details (IDs, stack traces, constraint names).
 - Tone: short, plain, no jargon.

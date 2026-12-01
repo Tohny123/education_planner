@@ -15,7 +15,7 @@ Practical consequences:
 - **No real student or school data may be used** until legal, privacy, and operational reviews are complete. The current MVP is for pseudonymous test data and a small invited tester group.
 - Anyone can register as a teacher in the MVP/demo (no teacher verification or mandatory teacher invitation; acceptable only within this small invited-tester/demo scope and the prohibition on real student/school data), so teachers are untrusted users when designing messaging.
 - The code is public (MIT). Assume attackers can read it, these docs, and the deferred list below.
-- **Third parties see data by design:** Cloudflare terminates TLS and sees all traffic, including cookies and POST bodies; Render runs the service; Supabase stores the database and the email; the email provider sees notification recipients. Mention these in any privacy statement, and disclose in privacy and retention documentation that other users' free-text content may continue to contain identifying information about a deleted user. Cloudflare cannot be bypassed for encryption while it proxies HTTP (it must decrypt to apply WAF and cache rules), and browser-side encryption would not help because Cloudflare serves the JavaScript. The mitigation is keeping sensitive data out of requests: codes are single-use and short-lived, invite tokens live in the URL fragment, and sessions are `HttpOnly`.
+- **Third parties see data by design:** Cloudflare terminates TLS and sees all traffic, including cookies and POST bodies; Render runs the service; Supabase stores the database and login-code delivery; **Resend.com** receives notification recipients and, for Supabase custom SMTP delivery, login-code emails. Mention these in any privacy statement, and disclose in privacy and retention documentation that other users' free-text content may continue to contain identifying information about a deleted user. Cloudflare cannot be bypassed for encryption while it proxies HTTP (it must decrypt to apply WAF and cache rules), and browser-side encryption would not help because Cloudflare serves the JavaScript. The mitigation is keeping sensitive data out of requests: codes are single-use and short-lived, invite tokens live in the URL fragment, and sessions are `HttpOnly`.
 - Rules were cross-checked against the OWASP Cheat Sheet Series (Secrets Management, Session Management, Forgot Password, CSRF Prevention, Node.js Security, Docker/Node, GitHub Actions Security). Deliberate deviations are stated next to the rule.
 
 ---
@@ -62,7 +62,7 @@ The target origin always comes from configuration.
 ### Email relay and messaging
 - **Notification-only emails** (`emailService.ts`): message bodies never leave the database. The email says only "new message from {nickname}" with a link to the fixed inbox URL, which keeps teacher-controlled text out of emails from our domain.
 - Fixed subject; strip `\r`/`\n` from any value reaching a header; plain text (or HTML-escaped nickname); one email per recipient; no user emails in `Reply-To` or custom headers; SPF, DKIM, and DMARC on `no-reply@`; footer says replies are not read. Scrub recipient addresses from logs.
-- Sent through the provider's **HTTPS API** (Render's free tier blocks SMTP). The recipient address comes from the auth adapter at send time and is never persisted.
+- Sent through the **Resend.com HTTPS API** (Render's free tier blocks SMTP). The recipient address comes from the auth adapter at send time and is never persisted.
 - **Thread and status integrity:** unique `(teacher_id, student_id)`; create threads with `INSERT … ON CONFLICT DO NOTHING`; persist the message first, send after responding; only `pending`, `sent` (provider accepted, not delivered/read), and `failed` statuses exist; `pending` older than 5 minutes counts as `failed`; resend is one atomic `UPDATE … SET email_delivery_status='pending' … WHERE … RETURNING` that also enforces current enrollment and active-student status so concurrent clicks never create duplicate sends.
 
 ### Input validation and text rules
@@ -199,7 +199,7 @@ Runs daily from a GitHub Actions workflow in the `maintenance` environment (deta
 - Keep Node.js, Express, React Router, and Vite on patched releases.
 
 ### Email infrastructure
-SPF, DKIM, and DMARC on the sending domain before sending to anyone outside the team (DNS-only records). Supabase sends login codes through its own custom SMTP (see [`auth.md`](./auth.md)); notification emails go through the provider API. Staging uses separate keys and the recipient restrictions above.
+SPF, DKIM, and DMARC on the sending domain before sending to anyone outside the team (DNS-only records). Supabase sends login codes through **Resend.com custom SMTP** (see [`auth.md`](./auth.md)); notification emails go through the Resend.com HTTPS API. Staging uses separate keys and the recipient restrictions above.
 
 ### Deployment checks
 - Post-deploy smoke test: `/api/health` returns 200 through Cloudflare (staging sends the Access service token) and HSTS is present.
@@ -216,7 +216,7 @@ Revisit before any real classroom use:
 - Email bounce/complaint webhooks and a suppression list; separate sender streams for login and notification email.
 - A report-abuse path; teacher verification or per-teacher class/invite caps.
 - An incident-response plan.
-- A privacy statement covering Cloudflare, Render, Supabase, and the email provider as processors and disclosing that other users' free-text content may continue to contain identifying information about a deleted user; tuning Cloudflare WAF and rate rules beyond free defaults.
+- A privacy statement covering Cloudflare, Render, Supabase, and **Resend.com** as processors and disclosing that other users' free-text content may continue to contain identifying information about a deleted user; tuning Cloudflare WAF and rate rules beyond free defaults.
 - Email change and account recovery flows.
 - Binding sessions to IP/User-Agent, and a "my active sessions" page.
 - CAPTCHA on code requests (stretch goal; app-side rate limiting remains the primary current control).
