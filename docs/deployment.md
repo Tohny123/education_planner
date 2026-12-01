@@ -116,10 +116,12 @@ All workflows: top-level `permissions: {}`, per-job grants, actions pinned to SH
 
 | Workflow | Trigger | Does |
 |---|---|---|
-| `ci.yml` | every PR and push | install (`npm ci`), lint, typecheck, tests (with a throwaway Postgres service for `checkRls.ts` and integration tests), `gitleaks`, `npm audit`, CodeQL, `zizmor`, version-drift check |
+| `ci.yml` | PRs and pushes to `main` and `dev` | install (`npm ci`), lint, and typecheck in `frontend/` and `backend/`; `gitleaks`; CodeQL for JavaScript/TypeScript and Actions |
 | `migrate.yml` | push to `dev` → `staging`; push to `main` → `production` (reviewer approval) | Runs `drizzle-kit migrate` with the `app_migrator` connection string from the Environment secret, then triggers the Render deploy hook **only if** migrations succeed. Never on PRs. A failed migration blocks deployment |
 | `maintenance.yml` | daily schedule + manual | runs `cleanup.ts` in the `maintenance` Environment (no reviewer; limited to `main`) |
 | `rotation-reminder.yml` | monthly schedule + manual | opens an issue listing secrets due for rotation (see Secrets); no secrets needed |
+
+This is the initial CI subset. Milestone 0 and [`security_plan.md`](./security_plan.md) also require tests, `npm audit`, `zizmor`, the RLS check, and version-drift check before CI is complete.
 
 - **Version-drift check** (in `ci.yml`): fail if `.nvmrc`, `NODE_VERSION` in `render.yaml`, and the Node line in [`structure.md`](./structure.md) → Stack disagree.
 - **Order of a release:** merge → CI passes → `migrate` runs (production waits for human reviewer approval) → Render deploy hook runs **only after** `migrate` succeeds. Because migrations are backward-compatible, the old app keeps working until the new one is live.
