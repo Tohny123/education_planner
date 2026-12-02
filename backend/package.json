@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node app.ts",
+    "dev": "node --watch app.ts",
     "typecheck": "tsc",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
