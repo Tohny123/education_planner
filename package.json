@@ -1,0 +1,30 @@
+{
+  "name": "education_planner",
+  "version": "1.0.0",
+  "description": "A simple, security-minded classroom app in the spirit of Google Classroom. Teachers create classes, assignments, grades, and announcements; students join with a code or invite link and see their own work; teachers can send one-way notification messages to students.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky",
+    "install:all": "npm install && npm --prefix frontend install && npm --prefix backend install"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tohny123/education_planner.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Tohny123/education_planner/issues"
+  },
+  "homepage": "https://github.com/Tohny123/education_planner#readme",
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3"
+  }
+}
