@@ -6,6 +6,8 @@ A simple, security-minded classroom app in the spirit of Google Classroom. Teach
 
 "Education Planner" is a working name.
 
+> To run, intialize first with `npm prepare` and `npm install:all` to install pre-commit hooks
+
 ## Design goals
 
 1. **Simple.** Only the features in the spec are built.
