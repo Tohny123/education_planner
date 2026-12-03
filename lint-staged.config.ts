@@ -1,4 +1,3 @@
-// lint-staged.config.js
 export default {
   "frontend/**/*.{ts,tsx,js,jsx}": [
     "npm --prefix frontend exec eslint -- --fix",

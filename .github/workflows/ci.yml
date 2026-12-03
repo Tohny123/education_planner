@@ -17,6 +17,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  audit:
+    name: Run npm Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Run Root Audit
+        run: npm audit --audit-level=high
+
+      - name: Run Frontend Audit
+        run: npm --prefix ./frontend audit --audit-level=high
+
+      - name: Run Backend Audit
+        run: npm --prefix ./backend audit --audit-level=high
+    
   lint-and-typecheck:
     name: Lint and typecheck (${{ matrix.package }})
     runs-on: ubuntu-latest

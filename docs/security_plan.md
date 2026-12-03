@@ -196,6 +196,7 @@ Runs daily from a GitHub Actions workflow in the `maintenance` environment (deta
 ### Supply chain
 - **Minimal dependencies:** every package is attack surface. Prefer platform and standard-library features and small in-repo helpers; justify each new dependency (what it replaces, maintainer, adoption). Dev dependencies count too because they run in CI. No class-name merging libraries.
 - Commit lockfiles, install with `npm ci` only, Dependabot (npm and Actions, `target-branch: dev`, `cooldown`), `npm audit` in CI, 2FA on GitHub.
+- **Dependabot security updates are hotfixes to `main`.** GitHub opens them against the default branch (`main`), not `target-branch`. They skip the staging soak but still need every required check and CODEOWNERS review. After one merges, sync `main` back into `dev` as described in [`agent_workflow.md`](./agent_workflow.md) → Branch flow, so no branch reintroduces the vulnerable version.
 - Keep Node.js, Express, React Router, and Vite on patched releases.
 
 ### Email infrastructure

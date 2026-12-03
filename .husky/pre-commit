@@ -1,1 +1,3 @@
+npm --prefix ./frontend audit --audit-level=high
+npm --prefix ./backend audit --audit-level=high
 npx lint-staged

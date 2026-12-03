@@ -26,7 +26,7 @@ Read the doc that owns the topic before changing code in that area.
 | [`security_plan.md`](./docs/security_plan.md) | Cross-cutting security rules and required tests (Backend, Frontend SPA, Deployment), deferred items | Touching CSRF, validation, email, logging, headers, CI, or secrets |
 | [`deployment.md`](./docs/deployment.md) | Render, Cloudflare, GitHub Actions, secrets inventory, runbooks, staging checklist | Touching `render.yaml`, workflows, or configuration |
 | [`roadmap.md`](./docs/roadmap.md) | Ordered milestones with exit criteria and an "Is done?" status column (human-set) | Deciding what to build next; check the status before starting work |
-| [`agent_workflow.md`](./docs/agent_workflow.md) | How agents are used: task workflow, reviewer checklist, guardrails, human-only tasks | Starting a task, reviewing a PR, or unsure what an agent may do |
+| [`agent_workflow.md`](./docs/agent_workflow.md) | How agents are used: task workflow, **branch flow** (PRs go to `dev`; `main` only from `dev` or a human hotfix), reviewer checklist, guardrails, human-only tasks | Starting a task, opening or reviewing a PR, or unsure what an agent may do |
 | [`STYLE.md`](./STYLE.md) | **All** styling: formatting, TypeScript/ESLint rules, naming, code layout, UI conventions and copy, tests, docs style | Before writing or reviewing any code or UI |
 
 ## How to read the docs
