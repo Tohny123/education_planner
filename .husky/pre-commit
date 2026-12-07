@@ -11,6 +11,7 @@ case "$OSTYPE" in
         fi
 
         wsl.exe bash -ic "npx lint-staged" # Run in wsl 
+        # This fixes a bug with github desktop where it runs inside of a broken git bash that doesn't have the correct version of node
         ;;
     linux-gnu*)
 
