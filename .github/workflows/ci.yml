@@ -41,7 +41,7 @@ jobs:
         run: npm --prefix ./backend audit --audit-level=high
     
   lint-and-typecheck:
-    name: Lint and typecheck (${{ matrix.package }})
+    name: Lint, typecheck, and test (${{ matrix.package }})
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -74,6 +74,10 @@ jobs:
 
       - name: Typecheck
         run: npm run typecheck
+        working-directory: ${{ matrix.package }}
+
+      - name: Test
+        run: npm test
         working-directory: ${{ matrix.package }}
 
   gitleaks:
