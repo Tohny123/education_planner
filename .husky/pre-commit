@@ -1,6 +1,8 @@
-#Detect os type, and route to bash otherwise 
-case "$OSTYPE" in
-    msys*|cygwin*)
+#Detect os type, and route to bash otherwise
+# uname -s works in any sh; $OSTYPE is bash-only and is empty under dash (husky runs hooks with sh)
+OS_NAME="$(uname -s)"
+case "$OS_NAME" in
+    MINGW*|MSYS*|CYGWIN*)
 
         echo "Detected Git Bash. Redirecting to WSL..."
         
@@ -10,17 +12,18 @@ case "$OSTYPE" in
             exit 1
         fi
 
-        wsl.exe bash -ic "npx lint-staged" # Run in wsl 
+        wsl.exe bash -ic "sh .husky/betterleaks.sh && npx lint-staged" # Run in wsl
         # This fixes a bug with github desktop where it runs inside of a broken git bash that doesn't have the correct version of node
         ;;
-    linux-gnu*)
+    Linux*)
 
+            sh .husky/betterleaks.sh # Secret scan of staged changes
             npx lint-staged # Run lint staged here
 
         ;;
     *)
-        echo "Other OS ($OSTYPE)"
-        echo "Unsupported OS: $OSTYPE" >&2
+        echo "Other OS ($OS_NAME)"
+        echo "Unsupported OS: $OS_NAME" >&2
         exit 1
         ;;
 esac

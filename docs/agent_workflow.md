@@ -43,7 +43,7 @@ Principle: **the docs are the contract and CI is the referee.** Agents follow th
 
 ## Guardrails (set up before the first commit)
 - **Branch protection** on `main` and `dev`: pull requests required, required status checks, no force-push, CODEOWNERS review. Agents cannot push directly.
-- **Secret scanning:** GitHub push protection and the `gitleaks` pre-commit hook on from the first commit.
+- **Secret scanning:** GitHub push protection and the `betterleaks` pre-commit hook on from the first commit (CI runs `gitleaks`; see [`security_plan.md`](./security_plan.md) → Repository and licensing).
 - **Agents never hold real credentials:** no production or staging secrets, Supabase secret key, Cloudflare API tokens, Render access, or GitHub Environment secrets. Local development uses the fake auth provider and a throwaway Postgres.
 - **No agents in workflows that can see secrets,** and none triggered by untrusted users (see `security_plan.md`).
 - **Dependencies:** an agent never adds a package on its own. It proposes it with what it replaces, who maintains it, and how widely it is used; a human approves. Verify that the name and version exist on the registry (agents sometimes invent them).
