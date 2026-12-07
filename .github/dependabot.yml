@@ -1,0 +1,94 @@
+# Dependabot setup (minimal for now) 
+
+version: 2
+updates:
+    #ROOT (Husky and CI)
+
+  - package-ecosystem: "npm" # See documentation for possible values
+    directory: "/" # Location of package manifests
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    # Wait 3 days after a release before opening a PR to avoid freshly compromised packages
+    cooldown:
+      default-days: 3
+    groups:
+      # Bundle all minor and patch updates into one weekly PR
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    # Optional: Ignore major updates for packages you want to upgrade manually
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+    #FRONTEND
+  
+  - package-ecosystem: "npm" # See documentation for possible values
+    directory: "/frontend" # Location of package manifests
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    # Wait 3 days after a release before opening a PR to avoid freshly compromised packages
+    cooldown:
+      default-days: 3
+    groups:
+      # Bundle all minor and patch updates into one weekly PR
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    # Optional: Ignore major updates for packages you want to upgrade manually
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+ 
+  #BACKEND 
+ 
+  - package-ecosystem: "npm" # See documentation for possible values
+    directory: "/backend" # Location of package manifests
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    # Wait 3 days after a release before opening a PR to avoid freshly compromised packages
+    cooldown:
+      default-days: 3
+    groups:
+      # Bundle all minor and patch updates into one weekly PR
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    # Optional: Ignore major updates for packages you want to upgrade manually
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+      
+  - package-ecosystem: "github-actions" # See documentation for possible values
+    directory: "/" # Location of package manifests
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    # Wait 3 days after a release before opening a PR to avoid freshly compromised packages
+    cooldown:
+      default-days: 3
+    groups:
+      # Bundle all minor and patch updates into one weekly PR
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    # Optional: Ignore major updates for packages you want to upgrade manually
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

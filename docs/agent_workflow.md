@@ -16,6 +16,12 @@ Principle: **the docs are the contract and CI is the referee.** Agents follow th
 5. **Human review and merge.** Security-sensitive areas always get a human read of the diff: authentication and sessions, CSRF and origin lock, authorization and access policies, secrets handling, workflows, and migrations.
 6. **Docs in the same PR** as the code that changes them.
 
+### Branch flow
+- **`dev` is the working branch.** Branch from `dev` and open every PR against `dev`. `dev` deploys to staging.
+- **`main` changes only through a PR from `dev`.** `main` deploys to production. Agents never open PRs against `main`, push to it, or merge into it.
+- **Hotfixes are the one exception.** A `hotfix/*` branch or a Dependabot security update (see [`security_plan.md`](./security_plan.md) → Supply chain) may target `main` directly. Only the repo owner and named maintainers open and merge hotfixes. Agents may draft the change, but a human opens the PR.
+- **After a hotfix merges,** a PR from `main` into `dev` lands before any other merge to `dev`. Open branches then update from `dev`.
+
 ### Starter prompt
 > Milestone N. Task: <one sentence>. Read `AGENTS.md`, then the docs it points to for this area. Propose a plan listing files, tests, and any doc changes, then wait for my approval. Do not add dependencies, endpoints, tables, or features that the docs do not describe.
 
