@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+/* Design tokens are filled in from Figma (Milestone 4); see STYLE.md → UI conventions. */
+@theme {
+}

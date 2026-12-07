@@ -4,6 +4,8 @@
     // File Layout
     // "rootDir": "./src",
     "outDir": "./dist",
+    // Type-check only: Node runs src/*.ts directly, and emitted test files in dist/ would be picked up by Vitest.
+    "noEmit": true,
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
@@ -13,6 +15,8 @@
     "lib": ["esnext"],
     "types": ["node"],
     // and npm install -D @types/node
+    // Node runs .ts files directly, so relative imports use the real `.ts` extension.
+    "rewriteRelativeImportExtensions": true,
 
     // Other Outputs
     // "sourceMap": true,
@@ -38,6 +42,6 @@
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
-    "skipLibCheck": true,
+    "skipLibCheck": true
   }
 }

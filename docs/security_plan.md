@@ -150,7 +150,7 @@ Never log tokens, codes, join codes, session ids, emails, message bodies, cookie
 ### Repository and licensing
 - Public, MIT-licensed for **code only**; the `README` and `LICENSE` say deployed instances and data are not covered.
 - **No secrets in the repo, ever.** `.gitignore` excludes `.env*` except `.env.example`, which holds names and obviously fake placeholders. Seed and fixture data is fake only.
-- GitHub secret scanning with push protection; `gitleaks` in CI and as a pre-commit hook; CodeQL (including `actions`) and `zizmor` on workflows; findings block merges. A secret that touched git history is treated as compromised and rotated.
+- GitHub secret scanning with push protection; `betterleaks` as a pre-commit hook and `gitleaks` in CI (betterleaks is the maintained successor for local use, but only gitleaks has a GitHub Action); CodeQL (including `actions`) and `zizmor` on workflows; findings block merges. A secret that touched git history is treated as compromised and rotated.
 - This document lists deferred weaknesses publicly. Acceptable for a demo; not for real student data.
 
 ### CI/CD (GitHub Actions)
