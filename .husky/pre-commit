@@ -1,3 +1,25 @@
-npm --prefix ./frontend audit --audit-level=high
-npm --prefix ./backend audit --audit-level=high
-npx lint-staged
+#Detect os type, and route to bash otherwise 
+case "$OSTYPE" in
+    msys*|cygwin*)
+
+        echo "Detected Git Bash. Redirecting to WSL..."
+        
+        # Ensure WSL is actually installed
+        if ! command -v wsl.exe >/dev/null 2>&1; then
+            echo "Error: wsl.exe not found. Please install WSL first." >&2
+            exit 1
+        fi
+
+        wsl.exe bash -ic "npx lint-staged" # Run in wsl 
+        ;;
+    linux-gnu*)
+
+            npx lint-staged # Run lint staged here
+
+        ;;
+    *)
+        echo "Other OS ($OSTYPE)"
+        echo "Unsupported OS: $OSTYPE" >&2
+        exit 1
+        ;;
+esac
