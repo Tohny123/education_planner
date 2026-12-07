@@ -6,13 +6,7 @@ import pluginSecurity from "eslint-plugin-security";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
-  globalIgnores([
-    "dist/**",
-    "build/",
-    "**/*.test.js",
-    "node_modules/**",
-    ".react-router/**",
-  ]),
+  globalIgnores(["dist/**", "**/*.test.js", "node_modules/**"]),
   {
     files: ["**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
     plugins: { js },
