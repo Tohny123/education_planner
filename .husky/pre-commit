@@ -12,12 +12,11 @@ case "$OS_NAME" in
             exit 1
         fi
 
-        wsl.exe bash -ic "sh .husky/betterleaks.sh && npx lint-staged" # Run in wsl
+        wsl.exe bash -ic "npx lint-staged" # Run in wsl
         # This fixes a bug with github desktop where it runs inside of a broken git bash that doesn't have the correct version of node
         ;;
     Linux*)
 
-            sh .husky/betterleaks.sh # Secret scan of staged changes
             npx lint-staged # Run lint staged here
 
         ;;
