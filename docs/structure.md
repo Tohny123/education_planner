@@ -10,7 +10,7 @@ Contents: [Stack](#stack) · [Repo layout](#repo-layout) · [API surface](#api-s
 
 | Layer | Choice | Pin / rule | Details in |
 |---|---|---|---|
-| Runtime | Node.js **24 LTS** | ≥ 24.22.3; set by `NODE_VERSION` in `render.yaml` and `.nvmrc` (CI checks both match this table). Never alpha or current lines. Render does not offer Node 26 | [`deployment.md`](./deployment.md) |
+| Runtime | Node.js **24 LTS** | ≥ 24.22.3; `NODE_VERSION` in `render.yaml` and `.nvmrc` hold only the major line `24`, so CI, local `nvm`, and Render resolve to the newest 24.x and pick up security releases without a version bump (CI checks both match this table). Never alpha or current lines. Render does not offer Node 26 | [`deployment.md`](./deployment.md) |
 | Language | TypeScript, `strict` | No `any`, no `@ts-ignore` | [`STYLE.md`](./STYLE.md) |
 | Frontend | Vite + React SPA | Built to static files, served by Express | [`STYLE.md`](./STYLE.md) |
 | Routing | React Router, **Declarative mode only** | `BrowserRouter` / `<Routes>`; never `HashRouter`; `react-router` ≥ 7.18.0; no Framework or Data mode; `?next=` validated by us | [`security_plan.md`](./security_plan.md) |
@@ -40,7 +40,7 @@ One repository, two packages, one deployed service per environment.
 ```
 education_planner/
 ├── .gitignore                # Excludes .env*, build outputs, local artifacts
-├── .nvmrc                    # Node version (must match the Stack table and render.yaml)
+├── .nvmrc                    # Node major line `24` (must match the Stack table and render.yaml)
 ├── .env.example              # Variable names + fake placeholders only
 ├── render.yaml               # Render Blueprint: staging + production services
 ├── AGENTS.md  STYLE.md
