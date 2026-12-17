@@ -25,6 +25,6 @@
   "homepage": "https://github.com/Tohny123/education_planner#readme",
   "devDependencies": {
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3"
+    "lint-staged": "^17.7.0"
   }
 }
